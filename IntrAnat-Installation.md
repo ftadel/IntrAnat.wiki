@@ -27,6 +27,7 @@ Supported operating systems:
   * Might work as well, but could not be tested at the moment these instructions were written, because BrainVISA 4.6 was not working properly on Windows. Should be tested again with more recent versions. 
   * Note that ANTs is not available 
 
+
 Install Ubuntu packages
 =======================
 
@@ -56,6 +57,7 @@ dpkg -i libapt-pkg4.12_1.0.9.8.4_amd64.deb
 rm libapt-pkg4.12_1.0.9.8.4_amd64.deb
 ```
 
+
 Install IntrAnat
 =================
 
@@ -77,23 +79,24 @@ cd $INTRANAT_INSTALL/IntrAnat/
 git checkout --track origin/brainvisa_4.6
 ```
 
-Install BrainVISA
-=================
+
+Download BrainVISA
+==================
 
 The current official version of BrainVISA (4.6.1) contains bugs in Anatomist that make IntrAnat interface unusable. We distribute temporarily a patched version of BrainVISA 4.6.1 on an alternate website, until the BrainVISA developers release a new version including these bug fixes.
 
-Download BrainVISA 4.6.1:
-* Ubuntu16:
+Ubuntu16:
 ```
 cd $INTRANAT_INSTALL
 wget -O brainvisa-4.6-install http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.23/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.23-online
 ```
 
-* For other Linux distributions (eg. CentOS 7):
-  * Get the Mandriva 2008 version: http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.6/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.6-online
+For other Linux distributions (eg. CentOS 7):
+* Get the Mandriva 2008 version: http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.6/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.6-online
 
-* For Windows 10/WSL/Ubuntu 16:
-  * Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
+For Windows 10/WSL/Ubuntu 16:
+* Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
+
 
 Install BrainVISA
 =================
@@ -103,40 +106,45 @@ Start the installer:
 chmod u+x brainvisa-4.6-install
 ./brainvisa-4.6-install
 ```
+* Set the installation to: /home/USERNAME/IntrAnat/brainvisa-4.6.1.
+* Use the default options 
 
+Specific instructions for Windows 10/WSL:
+* Delete brainvisa/lib/libxcb* to avoid the errors "libxcb-dri3.so.0: undefined symbol: xcb_send_fd"
+* Delete additional duplicated libraries
+* `cd $INTRANAT_INSTALL/brainvisa-4.6.1/lib`
+* `rm libxcb* libgcc_s* libpcre* libstdc++* libtinfo*`
 
-  * Set the installation folder as $INTRANAT_INSTALL/brainvisa-4.6.0, but entering the absolute path (/home/USERNAME/IntrAnat/brainvisa-4.6.0)
-  * Use the default options 
-  * Specially for installations on Windows 10 WSL
-   * Delete brainvisa/lib/libxcb* to avoid the errors "libxcb-dri3.so.0: undefined symbol: xcb_send_fd"
-   * Delete additional duplicated libraries
-   * > cd $INTRANAT_INSTALL/brainvisa-4.6.0/lib
-   * > rm libxcb* libgcc_s* libpcre* libstdc++* libtinfo*
- * Set up epilepsy toolbox:
-  * > ln -s $INTRANAT_INSTALL/IntrAnat/epilepsy-toolbox $INTRANAT_INSTALL/brainvisa-4.6.0/brainvisa/toolboxes/epilepsy
- * Add the electrode models:
-  * > ln -s $INTRANAT_INSTALL/IntrAnat/electrode_models $INTRANAT_INSTALL/brainvisa-4.6.0/share/brainvisa-share-4.6/electrode_models
-  * Alternative: Copy $INTRANAT_INSTALL/IntrAnat/electrode_models to $INTRANAT_INSTALL/brainvisa_db/ProtocolName/electrode_models
- * Start Brainvisa, set up and update the databases:
-  * > mkdir $INTRANAT_INSTALL/brainvisa_db
-  * > $INTRANAT_INSTALL/brainvisa-4.6.0/BrainVISA
-  * In the window "Update databases", click on the button "Update", then close the figure
-  * If you get the window "Welcome to BrainVISA" click on button "Open preferences", otherwise select menu "BrainVISA > Preferences"
+Specific instructions for Mandriva2008:
+* `rm libgcc_s* libstdc++*`
+* Install in brainvisa Python environment: jdcal, et_xmlfile, openpyxl
+
+Set up epilepsy toolbox:
+```
+ln -s $INTRANAT_INSTALL/IntrAnat/epilepsy-toolbox $INTRANAT_INSTALL/brainvisa-4.6.1/brainvisa/toolboxes/epilepsy
+```
+
+Add the electrode models:
+```
+ln -s $INTRANAT_INSTALL/IntrAnat/electrode_models $INTRANAT_INSTALL/brainvisa-4.6.1/share/brainvisa-share-4.6/electrode_models
+```
+
+Start Brainvisa, set up and update the databases:
+* `mkdir $INTRANAT_INSTALL/brainvisa_db`
+* `$INTRANAT_INSTALL/brainvisa-4.6.1/BrainVISA`
+* In the window "Update databases", click on the button "Update", then close the figure
+* If you get the window "Welcome to BrainVISA" click on button "Open preferences", otherwise select menu "BrainVISA > Preferences"
   * In the "Databases" section, click on "Add", then select folder $INTRANAT_INSTALL/brainvisa_db, then click "OK"
   * Close BrainVISA
-  * TODO: HOW TO DO THIS AUTOMATICALLY?
  * Add your freesurfer database: Read the help in BrainVISA's FreeSurfer toolbox
- 
-* Install Brainvisa 4.6: (Mandriva2018)
- * Install BrainVISA
- * Create links to IntrAnat
- * rm libgcc_s* libstdc++*
- * Install in brainvisa environment: jdcal, et_xmlfile, openpyxl
+
+
+
  
 * Install additional packages in BrainVISA if necessary:
  * openpyxl:
   * cd $INTRANAT_INSTALL/
-  * source $INTRANAT_INSTALL/brainvisa-4.6.0/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.0
+  * source $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1
   * wget https://files.pythonhosted.org/packages/d9/dd/5952829956827de7ff36eb70877fdffd6dbfacb670fae05eb7ccba52ace7/openpyxl-2.5.5.tar.gz
   * tar zxvf openpyxl-2.5.5.tar.gz
   * rm openpyxl-2.5.5.tar.gz
@@ -147,7 +155,7 @@ chmod u+x brainvisa-4.6-install
 * Variant: Get the SVN version of BrainVISA:
  * https://bioproj.extra.cea.fr/redmine/projects/brainvisa-axon/repository
  * https://bioproj.cea.fr: brainvisa / Soma2009
- * ftp://ftp.cea.fr/pub/dsv/anatomist/updates/4.6.0
+ * ftp://ftp.cea.fr/pub/dsv/anatomist/updates/4.6.1
  * svn export https://bioproj.extra.cea.fr/neurosvn/brainvisa/ --username=brainvisa
  * http://brainvisa.info/casa-distro
  
@@ -187,7 +195,7 @@ chmod u+x brainvisa-4.6-install
  * > rm spm12.zip
 
 * Set the program paths in BrainVISA:
- * Start BrainVISA: $INTRANAT_INSTALL/brainvisa-4.6.0/BrainVISA
+ * Start BrainVISA: $INTRANAT_INSTALL/brainvisa-4.6.1/BrainVISA
  * Open menu BrainVISA > Preferences: Set SPM path to $INTRANAT_INSTALL/spm12
  * Close BrainVISA
  
@@ -210,14 +218,14 @@ chmod u+x brainvisa-4.6-install
   * TODO: EXPLAIN HOW TO CHANGE THE NETWORK DRIVE LETTER
  
 * EDITS BRAINVISA:
- * brainvisa-4.6.0/python/brainvisa/processes.py, line 3454: if neuroConfig.brainvisaSysEnv and neuroConfig.brainvisaSysEnv.getVariables() is not None:
-  * OR: Replace env.py with: ftp://ftp.cea.fr/pub/dsv/anatomist/updates/4.6.0/python/soma/env.py
+ * brainvisa-4.6.1/python/brainvisa/processes.py, line 3454: if neuroConfig.brainvisaSysEnv and neuroConfig.brainvisaSysEnv.getVariables() is not None:
+  * OR: Replace env.py with: ftp://ftp.cea.fr/pub/dsv/anatomist/updates/4.6.1/python/soma/env.py
   
 * Create shortcuts:
  * > cd $INTRANAT_INSTALL
- * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.0/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.0\ncd IntrAnat\npython ImageImport.py" > ImageImport.sh
- * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.0/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.0\ncd IntrAnat\npython locateElectrodes.py" > locateElectrodes.sh
- * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.0/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.0\ncd IntrAnat\npython groupDisplay.py" > groupDisplay.sh
+ * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython ImageImport.py" > ImageImport.sh
+ * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython locateElectrodes.py" > locateElectrodes.sh
+ * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython groupDisplay.py" > groupDisplay.sh
  * > chmod a+x *.sh
  
 
@@ -243,10 +251,10 @@ START INTRANAT
  * > ./groupDisplay.sh
 * Seeing mode: Mandatory to run ANTs process or debug mode
  * > cd ~/IntrAnat
- * > source brainvisa-4.6.0/bin/bv_env.sh
+ * > source brainvisa-4.6.1/bin/bv_env.sh
  * > cd IntrAnat
  * > python ImageImport.py
- * Or all in one: cd ~/IntrAnat && source brainvisa-4.6.0/bin/bv_env.sh && cd IntrAnat && python ImageImport.py
+ * Or all in one: cd ~/IntrAnat && source brainvisa-4.6.1/bin/bv_env.sh && cd IntrAnat && python ImageImport.py
 * Set program paths:
  * Open ImageImport, go to the tab "Preferences"
  * Set path to SPM12: $INTRANAT_INSTALL/spm12
@@ -278,7 +286,7 @@ FTRACT TRANSFERT
 * Get ftractTransfer code:
  * git clone ssh://git@gin11-git.ujf-grenoble.fr:211/ftract_dev/IntrAnat_Transfert.git
 * Add missing packages to BrainVISA's python environment
- * $INTRANAT_INSTALL/brainvisa-4.6.0/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.0
+ * $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1
  * Download pysftp 0.2.8 from: https://pypi.org/project/pysftp/0.2.8/#files
  * pip install pysftp-0.2.8.tar.gz
  
