@@ -12,8 +12,8 @@ IntrAnat requires the installation of:
 * **BrainVISA**: Version > 4.6.1
 * **Matlab**: Requires a Matlab license to run SPM12 for MNI normalization
 * **SPM12**: For MNI normalization and volume co-registration
-* **ANTs**: For volume co-registration (optional)
-* **FreeSurfer**: For importing the result of the FreeSurfer T1 MRI segmentation pipeline (optional)
+* **ANTs 2.2**: For volume co-registration (optional)
+* **FreeSurfer 6.0**: For importing the result of the FreeSurfer T1 MRI segmentation pipeline (optional)
 
 Supported operating systems:
 * **Ubuntu 16.04**: Reference for all the instructions below
@@ -109,16 +109,6 @@ chmod u+x brainvisa-4.6-install
 * Set the installation to: /home/USERNAME/IntrAnat/brainvisa-4.6.1.
 * Use the default options 
 
-Specific instructions for Windows 10/WSL:
-* Delete brainvisa/lib/libxcb* to avoid the errors "libxcb-dri3.so.0: undefined symbol: xcb_send_fd"
-* Delete additional duplicated libraries
-* `cd $INTRANAT_INSTALL/brainvisa-4.6.1/lib`
-* `rm libxcb* libgcc_s* libpcre* libstdc++* libtinfo*`
-
-Specific instructions for Mandriva2008:
-* `rm libgcc_s* libstdc++*`
-* Install in brainvisa Python environment: jdcal, et_xmlfile, openpyxl
-
 Set up epilepsy toolbox:
 ```
 ln -s $INTRANAT_INSTALL/IntrAnat/epilepsy-toolbox $INTRANAT_INSTALL/brainvisa-4.6.1/brainvisa/toolboxes/epilepsy
@@ -138,168 +128,192 @@ Start Brainvisa, set up and update the databases:
   * Close BrainVISA
  * Add your freesurfer database: Read the help in BrainVISA's FreeSurfer toolbox
 
+Install additional packages in BrainVISA's Python environment if necessary:
+* openpyxl:
+```
+cd $INTRANAT_INSTALL/
+source $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1
+wget https://files.pythonhosted.org/packages/d9/dd/5952829956827de7ff36eb70877fdffd6dbfacb670fae05eb7ccba52ace7/openpyxl-2.5.5.tar.gz
+tar zxvf openpyxl-2.5.5.tar.gz
+rm openpyxl-2.5.5.tar.gz
+cd openpyxl-2.5.5/
+python setup.py install
+```
+* jdcal 
+* et_xmlfile 
+
+Specific instructions for Windows 10/WSL:
+* Delete brainvisa/lib/libxcb* to avoid the errors "libxcb-dri3.so.0: undefined symbol: xcb_send_fd"
+* Delete additional duplicated libraries
+* `cd $INTRANAT_INSTALL/brainvisa-4.6.1/lib`
+* `rm libxcb* libgcc_s* libpcre* libstdc++* libtinfo*`
+
+Specific instructions for Mandriva2008:
+* `rm libgcc_s* libstdc++*`
+* Install in brainvisa Python environment: jdcal, et_xmlfile, openpyxl
 
 
+Install FreeSurfer
+==================
  
-* Install additional packages in BrainVISA if necessary:
- * openpyxl:
-  * cd $INTRANAT_INSTALL/
-  * source $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1
-  * wget https://files.pythonhosted.org/packages/d9/dd/5952829956827de7ff36eb70877fdffd6dbfacb670fae05eb7ccba52ace7/openpyxl-2.5.5.tar.gz
-  * tar zxvf openpyxl-2.5.5.tar.gz
-  * rm openpyxl-2.5.5.tar.gz
-  * cd openpyxl-2.5.5/
-  * python setup.py install
- * jdcal et_xmlfile 
+Download FreeSurfer 6.0:
+```
+cd $INTRANAT_INSTALL
+wget -O freesurfer.tgz ftp://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/6.0.0/freesurfer-Linux-centos6_x86_64-stable-pub-v6.0.0.tar.gz
+tar zxvf freesurfer.tgz
+```
 
-* Variant: Get the SVN version of BrainVISA:
- * https://bioproj.extra.cea.fr/redmine/projects/brainvisa-axon/repository
- * https://bioproj.cea.fr: brainvisa / Soma2009
- * ftp://ftp.cea.fr/pub/dsv/anatomist/updates/4.6.1
- * svn export https://bioproj.extra.cea.fr/neurosvn/brainvisa/ --username=brainvisa
- * http://brainvisa.info/casa-distro
- 
-* Install FreeSurfer 6.0:
- * > cd $INTRANAT_INSTALL
- * > wget -O freesurfer.tgz ftp://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/6.0.0/freesurfer-Linux-centos6_x86_64-stable-pub-v6.0.0.tar.gz
- * > tar zxvf freesurfer.tgz
- * > grep -q -F "FREESURFER_HOME=" ~/.bashrc || printf "\n# FREESURFER\nexport FREESURFER_HOME=$INTRANAT_INSTALL/freesurfer\nsource \$FREESURFER_HOME/SetUpFreeSurfer.sh\n" >> ~/.bashrc
- * > rm freesurfer.tgz
- * Get a license file for FreeSurfer (http://surfer.nmr.mgh.harvard.edu/registration.html) and save it in $INTRANAT_INSTALL/freesurfer/license.txt
-  * > printf "francois.tadel@univ-grenoble-alpes.fr\n34309\n *COj3JXOXnbes\n FSCI/SECcEOfM" > $INTRANAT_INSTALL/freesurfer/license.txt
+Add the FreeSurfer configuration to your .bashrc:
+```
+grep -q -F "FREESURFER_HOME=" ~/.bashrc || printf "\n# FREESURFER\nexport FREESURFER_HOME=$INTRANAT_INSTALL/freesurfer\nsource \$FREESURFER_HOME/SetUpFreeSurfer.sh\n" >> ~/.bashrc
+rm freesurfer.tgz
+```
 
-* Install ANTs 2.2.0:
- * > cd $INTRANAT_INSTALL
- * > wget -O ANTs.tgz https://github.com/stnava/ANTs/tarball/master
- * > tar zxvf ANTs.tgz
- * > rm ANTs.tgz
- * > mv ANTsX-ANTs* ANTs
- * > cd ANTs
- * > mkdir build
- * > cd build
- * > ccmake ../
-  * Press "c" to configure, then "c" again
-  * If no errors, press "g" to generate the make files
-  * Full compilation instructions: https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS
-  * Expect the compilation to last for a few hours
- * > make 
- * > grep -q -F "ANTSPATH=" ~/.bashrc || printf "\n# ANTs\nexport ANTSPATH=$INTRANAT_INSTALL/ANTs/build/bin/\nexport PATH=$INTRANAT_INSTALL/ANTs/Scripts:\$ANTSPATH:\$PATH\nexport ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=4\n" >> ~/.bashrc
+Get a license file for FreeSurfer ([http://surfer.nmr.mgh.harvard.edu/registration.html](http://surfer.nmr.mgh.harvard.edu/registration.html)) and save it in `$INTRANAT_INSTALL/freesurfer/license.txt`
+Example:
+```
+printf "francois.tadel@univ-grenoble-alpes.fr\n34309\n *COj3JXOXnbes\n FSCI/SECcEOfM" > $INTRANAT_INSTALL/freesurfer/license.txt
+```
 
-* Install MATLAB (any version):
- * Make sure it is in the system PATH
-   
-* Install SPM12:
- * > cd $INTRANAT_INSTALL
- * > wget http://www.fil.ion.ucl.ac.uk/spm/download/restricted/eldorado/spm12.zip
- * > unzip spm12.zip
- * > rm spm12.zip
 
-* Set the program paths in BrainVISA:
- * Start BrainVISA: $INTRANAT_INSTALL/brainvisa-4.6.1/BrainVISA
- * Open menu BrainVISA > Preferences: Set SPM path to $INTRANAT_INSTALL/spm12
- * Close BrainVISA
- 
-* On Windows 10/WSL: (NEED MORE EXPLANATIONS)
- * MATLAB: 
-  * The Linux version of MATLAB cannot be installed in the Ubuntu, install the Windows version and link matlab.exe inside the Ubuntu PATH
-   * > sudo -s
-   * > printf '#!/bin/bash\n/mnt/c/Program\ Files/MATLAB/R2017b/bin/matlab.exe -nodesktop -wait "$@"\nexit $?' > /usr/local/bin/matlab 
-   * > chmod a+x /usr/local/bin/matlab
-   * > CTRL+D
- * Accessing data:
-  * Everything must be on the Linux drive: using a network drive connected via SSH to access the files in Matlab
-  * > sudo vi /etc/ssh/sshd_config > Change the port to 2222 + edit all the options as in https://superuser.com/questions/1123552/how-to-ssh-into-wsl
-  * > sudo service ssh start
-  * On Windows: Install SFTP Net Drive: https://www.nsoftware.com/netdrive/sftp/
-  * Connect to the drive: 
-   * Server: 127.0.0.1:2222
-   * Username/password: The authentication of your Ubuntu user
-   * Drive letter: "L:"
-  * TODO: EXPLAIN HOW TO CHANGE THE NETWORK DRIVE LETTER
- 
-* EDITS BRAINVISA:
- * brainvisa-4.6.1/python/brainvisa/processes.py, line 3454: if neuroConfig.brainvisaSysEnv and neuroConfig.brainvisaSysEnv.getVariables() is not None:
-  * OR: Replace env.py with: ftp://ftp.cea.fr/pub/dsv/anatomist/updates/4.6.1/python/soma/env.py
-  
-* Create shortcuts:
- * > cd $INTRANAT_INSTALL
- * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython ImageImport.py" > ImageImport.sh
- * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython locateElectrodes.py" > locateElectrodes.sh
- * > printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython groupDisplay.py" > groupDisplay.sh
- * > chmod a+x *.sh
- 
+Install ANTs
+============
 
-# OPTIONAL PROGRAMS
+Get and compile ANTs >= 2.2.0:
+```
+cd $INTRANAT_INSTALL
+wget -O ANTs.tgz https://github.com/stnava/ANTs/tarball/master
+tar zxvf ANTs.tgz
+rm ANTs.tgz
+mv ANTsX-ANTs* ANTs
+cd ANTs
+mkdir build
+cd build
+ccmake ../
+```
+* Press "c" to configure, then "c" again
+* If no errors, press "g" to generate the make files
+* Full compilation instructions: https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS
+* Expect the compilation to last for a few hours
+```
+make
+```
 
-* Install MRIConvert:  (For DICOM>.nii conversion)
- * https://lcni.uoregon.edu/downloads/mriconvert
- * > cd $INTRANAT_INSTALL
- * > wget -O MRIConvert.tgz https://lcni.uoregon.edu/downloads/mriconvert/MRIConvert-2.1.0-x86_64-rhel.tar.gz/at_download/file
- * > tar zxvf MRIConvert.tgz
- * > rm MRIConvert.tgz
- * > cd MRIConvert-*
- * > chmod a+x install.sh
- * > sudo ./install.sh
+Add the ANTs configuration to your .bashrc:
+```
+grep -q -F "ANTSPATH=" ~/.bashrc || printf "\n# ANTs\nexport ANTSPATH=$INTRANAT_INSTALL/ANTs/build/bin/\nexport PATH=$INTRANAT_INSTALL/ANTs/Scripts:\$ANTSPATH:\$PATH\nexport ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=4\n" >> ~/.bashrc
+```
 
- 
-START INTRANAT
+
+Install MATLAB
 ==============
-* Blind Mode: You won't have the display on the terminal of the comments of the different steps
- * > cd ~/IntrAnat
- * > ./ImageImport.sh
- * > ./locateElectrodes.sh
- * > ./groupDisplay.sh
-* Seeing mode: Mandatory to run ANTs process or debug mode
- * > cd ~/IntrAnat
- * > source brainvisa-4.6.1/bin/bv_env.sh
- * > cd IntrAnat
- * > python ImageImport.py
- * Or all in one: cd ~/IntrAnat && source brainvisa-4.6.1/bin/bv_env.sh && cd IntrAnat && python ImageImport.py
-* Set program paths:
- * Open ImageImport, go to the tab "Preferences"
- * Set path to SPM12: $INTRANAT_INSTALL/spm12
- * Set path to ANTs: $INTRANAT_INSTALL/ANTs-build
- * Set path to FreeSurfer: $INTRANAT_INSTALL/freesurfer (should be set automatically)
- * Click on button "Save preferences"
- 
- 
-UPDATE
-======
-* Update IntrAnat from GitHub: 
- * > cd ~/IntrAnat/IntrAnat
- * > git pull
- 
-LAUSANNE 2008 PARCELLATION
-==========================
-* Install FSL
- * > sudo apt-get install neurodebian
- * > sudo apt-get update
- * > sudo apt-get install fsl-complete 
- * Optionnel:
-  * sudo pip install nypipe
-  * sudo pip install nibabel
-  * sudo pip install networkx==1.11
- * Edit .bashrc, add: source /usr/share/fsl/5.0/etc/fslconf/fsl.sh
- 
-FTRACT TRANSFERT
-================
-* Get ftractTransfer code:
- * git clone ssh://git@gin11-git.ujf-grenoble.fr:211/ftract_dev/IntrAnat_Transfert.git
-* Add missing packages to BrainVISA's python environment
- * $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1
- * Download pysftp 0.2.8 from: https://pypi.org/project/pysftp/0.2.8/#files
- * pip install pysftp-0.2.8.tar.gz
- 
 
-LAUSANNE 2008 PARCELLATION
-==========================
-* Install FSL
- * > sudo apt-get install neurodebian
- * > sudo apt-get update
- * > sudo apt-get install fsl-complete 
- * Optionnel:
-  * sudo pip install nypipe
-  * sudo pip install nibabel
-  * sudo pip install networkx==1.11
- * Edit .bashrc, add: source /usr/share/fsl/5.0/etc/fslconf/fsl.sh
- Welcome to the IntrAnat wiki!
+Install any version of Matlab.
+Make sure it is in the system PATH.
+
+Install SPM12:
+```
+cd $INTRANAT_INSTALL
+wget http://www.fil.ion.ucl.ac.uk/spm/download/restricted/eldorado/spm12.zip
+unzip spm12.zip
+rm spm12.zip
+```
+
+Set the program paths in BrainVISA:
+* Start BrainVISA: `$INTRANAT_INSTALL/brainvisa-4.6.1/BrainVISA`
+* Open menu BrainVISA > Preferences: Set SPM path to `$INTRANAT_INSTALL/spm12`
+* Close BrainVISA
+ 
+Matlab on Windows 10/WSL
+------------------------
+The Linux version of MATLAB cannot be installed in the Ubuntu, install the Windows version and a link to matlab.exe inside the Ubuntu PATH. For example:
+```
+sudo -s
+printf '#!/bin/bash\n/mnt/c/Program\ Files/MATLAB/R2017b/bin/matlab.exe -nodesktop -wait "$@"\nexit $?' > /usr/local/bin/matlab 
+chmod a+x /usr/local/bin/matlab
+```
+
+Exchanging data between the Ubuntu and Windows drives:
+* Everything must be on the Linux drive: using a network drive connected via SSH to access the files in Matlab
+* `sudo vi /etc/ssh/sshd_config`
+* Change the port to 2222 and edit all the options as in https://superuser.com/questions/1123552/how-to-ssh-into-wsl
+* `sudo service ssh start`
+* On Windows: Install SFTP Net Drive: https://www.nsoftware.com/netdrive/sftp/
+  * Connect to the drive: 
+    * Server: 127.0.0.1:2222
+    * Username/password: The authentication of your Ubuntu user
+    * Drive letter: "L:"
+
+ 
+Start IntrAnat
+==============
+
+Create startup scripts:
+```
+cd $INTRANAT_INSTALL
+printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython ImageImport.py" > ImageImport.sh
+printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython locateElectrodes.py" > locateElectrodes.sh
+printf "#!/bin/bash\nsource $INTRANAT_INSTALL/brainvisa-4.6.1/bin/bv_env.sh $INTRANAT_INSTALL/brainvisa-4.6.1\ncd IntrAnat\npython groupDisplay.py" > groupDisplay.sh
+chmod a+x *.sh
+```
+
+Manual execution:
+```
+cd ~/IntrAnat
+source brainvisa-4.6.1/bin/bv_env.sh
+cd IntrAnat
+python ImageImport.py
+```
+Or all in one line: 
+```
+cd ~/IntrAnat && source brainvisa-4.6.1/bin/bv_env.sh && cd IntrAnat && python ImageImport.py
+```
+
+Set program paths:
+* Open ImageImport, go to the tab "Preferences"
+* Set path to SPM12: `$INTRANAT_INSTALL/spm12`
+* Set path to ANTs: `$INTRANAT_INSTALL/ANTs-build`
+* Set path to FreeSurfer: `$INTRANAT_INSTALL/freesurfer` (should be set automatically if the FreeSurfer path is properly set in the BrainVISApreferences )
+* Click on button "Save preferences"
+ 
+Update IntrAnat from GitHub: 
+```
+cd ~/IntrAnat/IntrAnat
+git pull
+```
+
+
+Install MRIConvert
+==================
+
+MRIConvert is not needed for running IntrAnat, but is a very useful tool for converting DICOM images into .nii files.
+https://lcni.uoregon.edu/downloads/mriconvert
+```
+cd $INTRANAT_INSTALL
+wget -O MRIConvert.tgz https://lcni.uoregon.edu/downloads/mriconvert/MRIConvert-2.1.0-x86_64-rhel.tar.gz/at_download/file
+tar zxvf MRIConvert.tgz
+rm MRIConvert.tgz
+cd MRIConvert-*
+chmod a+x install.sh
+sudo ./install.sh
+```
+
+
+Lausanne2008 parcellation
+=========================
+
+These scripts are not publicly available yet...
+
+Install FSL:
+```
+sudo apt-get install neurodebian
+sudo apt-get update
+sudo apt-get install fsl-complete 
+sudo pip install nypipe
+sudo pip install nibabel
+sudo pip install networkx==1.11
+```
+Edit .bashrc, add at the end: 
+```
+source /usr/share/fsl/5.0/etc/fslconf/fsl.sh
+```
