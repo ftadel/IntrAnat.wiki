@@ -11,31 +11,34 @@ IntrAnat requires the installation of:
 Supported operating systems:
 * **Ubuntu 16.04**: Reference for all the instructions below
 * **CentOS 7**: 
- * For CentOS/Fedora/RHEL, similar packages are available for install using "sudo yum install" instead of "sudo apt install", but their name might have to be updated.
+  * For CentOS/Fedora/RHEL, similar packages are available for install using "sudo yum install" instead of "sudo apt install", but their name might have to be updated.
 * **Other Linux distributions**: Might work but haven't been tested yet, the main limiting factor for portability being BrainVISA
 * **Windows 10/WSL**: [Linux subsystem on Windows 10 / Ubuntu 16.04](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/)
   * Almost everything works just as with a Ubuntu 16.04, 
   * WSL cannot run Matlab, but Matlab can be installed on the Windows system
-* **Windows 7/10**: 
+* **Windows 7 or 10**: 
   * Might work as well, but could not be tested at the moment these instructions were written, because BrainVISA 4.6 was not working properly on Windows. Should be tested again with more recent versions. 
   * Note that ANTs is not available 
 
-Install BrainVISA
-=================
+Install Ubuntu packages
+=======================
 
-* Install required Ubuntu packages:
- * > sudo apt-get update
- * > sudo apt-get dist-upgrade
+* Update your system:
+```sudo apt update
+sudo apt dist-upgrade```
  * FreeSurfer:
-  * > sudo apt-get install build-essential libjpeg62 libxss1 libgomp1 tcsh bc
+  * > sudo apt install build-essential libjpeg62 libxss1 libgomp1 tcsh bc
  * ANTS:  
   * > sudo apt install cmake-curses-gui gcc g++ zlib1g-dev
  * BrainVISA/IntrAnat: 
-  * > sudo apt-get install libtinfo-dev libapt-pkg-dev git libav-tools mencoder libglm-dev 
+  * > sudo apt install libtinfo-dev libapt-pkg-dev git libav-tools mencoder libglm-dev 
   * > wget http://ftp.br.debian.org/debian/pool/main/a/apt/libapt-pkg4.12_1.0.9.8.4_amd64.deb
   * > dpkg -i libapt-pkg4.12_1.0.9.8.4_amd64.deb
   * > rm libapt-pkg4.12_1.0.9.8.4_amd64.deb
  
+Install BrainVISA
+=================
+
 * Install IntrAnat:
  * Installation directory (by default: $HOME/IntrAnat)
   * > mkdir $HOME/IntrAnat
@@ -47,7 +50,10 @@ Install BrainVISA
  * Checkout brainvisa_4.6 branch in the git repository:
   * > cd $INTRANAT_INSTALL/IntrAnat/
   * > git checkout --track origin/brainvisa_4.6
- 
+
+Install BrainVISA
+=================
+
 * Install Brainvisa 4.6: (Ubuntu16)
  * > cd $INTRANAT_INSTALL
  * > wget -O brainvisa-4.6-install http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.0/linux64-glibc-2.23/brainvisa-installer/brainvisa_installer-4.6.0-linux64-glibc-2.23-online
