@@ -30,10 +30,14 @@ sudo apt dist-upgrade
 ```
 
 FreeSurfer dependencies:
-`sudo apt install build-essential libjpeg62 libxss1 libgomp1 tcsh bc`
+```
+sudo apt install build-essential libjpeg62 libxss1 libgomp1 tcsh bc
+```
 
 ANTS dependencies:
-`sudo apt install cmake-curses-gui gcc g++ zlib1g-dev`
+```
+sudo apt install cmake-curses-gui gcc g++ zlib1g-dev
+```
 
 BrainVISA/IntrAnat: 
 ```
