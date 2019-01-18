@@ -1,6 +1,7 @@
 TODO
 ====
 
+* Test and package the modified BrainVISA versions for Ubuntu 16 and CentOS 7
 * Upload modified BrainVISA 4.6.1 somewhere
 * Replace links in the BrainVISA installation section
 
@@ -120,8 +121,11 @@ ln -s $INTRANAT_INSTALL/IntrAnat/electrode_models $INTRANAT_INSTALL/brainvisa-4.
 ```
 
 Start Brainvisa, set up and update the databases:
-* `mkdir $INTRANAT_INSTALL/brainvisa_db`
-* `$INTRANAT_INSTALL/brainvisa-4.6.1/BrainVISA`
+```
+mkdir $INTRANAT_INSTALL/brainvisa_db
+$INTRANAT_INSTALL/brainvisa-4.6.1/BrainVISA
+```
+In the BrainVISA interface:
 * In the window "Update databases", click on the button "Update", then close the figure
 * If you get the window "Welcome to BrainVISA" click on button "Open preferences", otherwise select menu "BrainVISA > Preferences"
   * In the "Databases" section, click on "Add", then select folder $INTRANAT_INSTALL/brainvisa_db, then click "OK"
