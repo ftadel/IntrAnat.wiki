@@ -1,6 +1,5 @@
-# IntrAnat Installation
-
-## Requirements
+Requirements
+============
 
 IntrAnat requires the installation of:
 * **BrainVISA**: Version > 4.6.1
@@ -14,11 +13,11 @@ Supported operating systems:
 * **CentOS 7**
 * Other Linux distributions might work but haven't been tested yet, the main limiting factor for portability being BrainVISA
 * **Windows 10/WSL**: [Linux subsystem on Windows 10 / Ubuntu 16.04](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/)
- - Almost everything works just as with a Ubuntu 16.04, 
- - WSL cannot run Matlab, but Matlab can be installed on the Windows system
+  * Almost everything works just as with a Ubuntu 16.04, 
+  * WSL cannot run Matlab, but Matlab can be installed on the Windows system
 * **Windows 7/10**: 
- - Might work as well, but could not be tested at the moment these instructions were written, because BrainVISA 4.6 was not working properly on Windows. Should be tested again with more recent versions. 
- - Note that ANTs is not available 
+  * Might work as well, but could not be tested at the moment these instructions were written, because BrainVISA 4.6 was not working properly on Windows. Should be tested again with more recent versions. 
+  * Note that ANTs is not available 
 
 All the instructions below are written for **Ubuntu 16.04**. For RHEL-based Linux distributions (CentOS, Fedora), similar packages are available for install using "sudo yum install" instead of "sudo apt install", but the naming might have to be updated.
 
