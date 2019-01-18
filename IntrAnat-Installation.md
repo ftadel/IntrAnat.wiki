@@ -23,21 +23,26 @@ Supported operating systems:
 Install Ubuntu packages
 =======================
 
-* Update your system:
+Update your system:
 ```
 sudo apt update
 sudo apt dist-upgrade
 ```
- * FreeSurfer:
-  * > sudo apt install build-essential libjpeg62 libxss1 libgomp1 tcsh bc
- * ANTS:  
-  * > sudo apt install cmake-curses-gui gcc g++ zlib1g-dev
- * BrainVISA/IntrAnat: 
-  * > sudo apt install libtinfo-dev libapt-pkg-dev git libav-tools mencoder libglm-dev 
-  * > wget http://ftp.br.debian.org/debian/pool/main/a/apt/libapt-pkg4.12_1.0.9.8.4_amd64.deb
-  * > dpkg -i libapt-pkg4.12_1.0.9.8.4_amd64.deb
-  * > rm libapt-pkg4.12_1.0.9.8.4_amd64.deb
- 
+
+FreeSurfer dependencies:
+`sudo apt install build-essential libjpeg62 libxss1 libgomp1 tcsh bc`
+
+ANTS dependencies:
+`sudo apt install cmake-curses-gui gcc g++ zlib1g-dev`
+
+BrainVISA/IntrAnat: 
+```
+sudo apt install libtinfo-dev libapt-pkg-dev git libav-tools mencoder libglm-dev 
+wget http://ftp.br.debian.org/debian/pool/main/a/apt/libapt-pkg4.12_1.0.9.8.4_amd64.deb
+dpkg -i libapt-pkg4.12_1.0.9.8.4_amd64.deb
+rm libapt-pkg4.12_1.0.9.8.4_amd64.deb
+```
+
 Install BrainVISA
 =================
 
