@@ -1,3 +1,10 @@
+TODO
+====
+
+* Upload modified BrainVISA 4.6.1 somewhere
+* Replace links in the BrainVISA installation section
+
+
 Requirements
 ============
 
@@ -23,6 +30,8 @@ Supported operating systems:
 Install Ubuntu packages
 =======================
 
+Instructions for Unbuntu 16.04.
+
 Update your system:
 ```
 sudo apt update
@@ -47,32 +56,57 @@ dpkg -i libapt-pkg4.12_1.0.9.8.4_amd64.deb
 rm libapt-pkg4.12_1.0.9.8.4_amd64.deb
 ```
 
+Install IntrAnat
+=================
+
+Define installation directory:
+```
+mkdir $HOME/IntrAnat
+export INTRANAT_INSTALL=$HOME/IntrAnat
+```
+
+Clone the GitHub repository:
+```
+cd $INTRANAT_INSTALL
+git clone https://github.com/ftadel/IntrAnat
+```
+
+Checkout brainvisa_4.6 branch in the git repository:
+```
+cd $INTRANAT_INSTALL/IntrAnat/
+git checkout --track origin/brainvisa_4.6
+```
+
 Install BrainVISA
 =================
 
-* Install IntrAnat:
- * Installation directory (by default: $HOME/IntrAnat)
-  * > mkdir $HOME/IntrAnat
-  * > export INTRANAT_INSTALL=$HOME/IntrAnat
- * Clone the GitHub repository:
-  * > cd $INTRANAT_INSTALL
-  * > git clone https://github.com/IntrAnatSEEGSoftware/IntrAnat
-  * > OR: git clone https://github.com/ftadel/IntrAnat
- * Checkout brainvisa_4.6 branch in the git repository:
-  * > cd $INTRANAT_INSTALL/IntrAnat/
-  * > git checkout --track origin/brainvisa_4.6
+The current official version of BrainVISA (4.6.1) contains bugs in Anatomist that make IntrAnat interface unusable. We distribute temporarily a patched version of BrainVISA 4.6.1 on an alternate website, until the BrainVISA developers release a new version including these bug fixes.
+
+Download BrainVISA 4.6.1:
+* Ubuntu16:
+```
+cd $INTRANAT_INSTALL
+wget -O brainvisa-4.6-install http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.23/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.23-online
+```
+
+* For other Linux distributions (eg. CentOS 7):
+  * Get the Mandriva 2008 version: http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.6/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.6-online
+
+* For Windows 10/WSL/Ubuntu 16:
+  * Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
 
 Install BrainVISA
 =================
 
-* Install Brainvisa 4.6: (Ubuntu16)
- * > cd $INTRANAT_INSTALL
- * > wget -O brainvisa-4.6-install http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.0/linux64-glibc-2.23/brainvisa-installer/brainvisa_installer-4.6.0-linux64-glibc-2.23-online
- * > chmod u+x brainvisa-4.6-install
- * > ./brainvisa-4.6-install
+Start the installer:
+```
+chmod u+x brainvisa-4.6-install
+./brainvisa-4.6-install
+```
+
+
   * Set the installation folder as $INTRANAT_INSTALL/brainvisa-4.6.0, but entering the absolute path (/home/USERNAME/IntrAnat/brainvisa-4.6.0)
   * Use the default options 
-  * TODO: HOW TO DO THIS AUTOMATICALLY?
   * Specially for installations on Windows 10 WSL
    * Delete brainvisa/lib/libxcb* to avoid the errors "libxcb-dri3.so.0: undefined symbol: xcb_send_fd"
    * Delete additional duplicated libraries
