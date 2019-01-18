@@ -24,8 +24,10 @@ Install Ubuntu packages
 =======================
 
 * Update your system:
-```sudo apt update
-sudo apt dist-upgrade```
+```
+sudo apt update
+sudo apt dist-upgrade
+```
  * FreeSurfer:
   * > sudo apt install build-essential libjpeg62 libxss1 libgomp1 tcsh bc
  * ANTS:  
