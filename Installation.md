@@ -150,10 +150,10 @@ Specific instructions for Windows 10/WSL:
 * Delete brainvisa/lib/libxcb* to avoid the errors "libxcb-dri3.so.0: undefined symbol: xcb_send_fd"
 * Delete additional duplicated libraries
 * `cd $INTRANAT_INSTALL/brainvisa-4.6.1/lib`
-* `rm libxcb* libgcc_s* libpcre* libstdc++* libtinfo*`
+* `rm libxcb* libgcc_s* libpcre* libstdc++* libtinfo* libdl* libz*`
 
 Specific instructions for Mandriva2008:
-* `rm libgcc_s* libstdc++*`
+* `rm libgcc_s* libstdc++* libdl* libz*`
 * Install in brainvisa Python environment: jdcal, et_xmlfile, openpyxl
 
 
