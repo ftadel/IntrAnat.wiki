@@ -1,11 +1,3 @@
-TODO
-====
-
-* Test and package the modified BrainVISA versions for Ubuntu 16 and CentOS 7
-* Upload modified BrainVISA 4.6.1 somewhere
-* Replace links in the BrainVISA installation section
-
-
 Requirements
 ============
 
@@ -86,17 +78,10 @@ Download BrainVISA
 
 The current official version of BrainVISA (4.6.1) contains bugs in Anatomist that make IntrAnat interface unusable. We distribute temporarily a patched version of BrainVISA 4.6.1 on an alternate website, until the BrainVISA developers release a new version including these bug fixes.
 
-Ubuntu16:
-```
-cd $INTRANAT_INSTALL
-wget -O brainvisa-4.6-install http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.23/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.23-online
-```
-
-For other Linux distributions (eg. CentOS 7):
-* Get the Mandriva 2008 version: http://brainvisa.info/web/download/go.php?url=http://brainvisa.info/packages/4.6.1/linux64-glibc-2.6/brainvisa-installer/brainvisa_installer-4.6.1-linux64-glibc-2.6-online
-
-For Windows 10/WSL/Ubuntu 16:
-* Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
+* Linux Ubuntu16 (glibc 2.23): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/ERIpVAqFFTlIn6uUiWKh4oQBv9gZRpj3J8w0PoUhu-G2TA?e=VUiDKG
+* Other Linux distributions (eg. CentOS 7): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/EdgV_CpBrA1En_V8dsBw5PEBK86kFyxrVTRD3TON8G_PVw?e=4NSs0T
+* Windows binaries (not recommended, see below): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/EYwJw0-lqJBFqoL-Iu3Zf9gBbaj9AjkCDJ5OmOKfejGWwg?e=9AElH6
+* Windows 10/WSL/Ubuntu 16: Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
 
 
 Install BrainVISA
