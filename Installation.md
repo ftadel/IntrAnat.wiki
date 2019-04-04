@@ -83,6 +83,7 @@ The current official version of BrainVISA (4.6.1) contains bugs in Anatomist tha
 * Windows binaries (not recommended, see below): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/EYwJw0-lqJBFqoL-Iu3Zf9gBbaj9AjkCDJ5OmOKfejGWwg?e=9AElH6
 * Windows 10/WSL/Ubuntu 16: Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
 
+A last option is to compile BrainVISA with bv_maker on your system.
 
 Install BrainVISA
 =================
