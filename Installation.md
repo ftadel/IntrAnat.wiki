@@ -15,11 +15,7 @@ Supported operating systems:
 * **Other Linux distributions**: Might work but haven't been tested yet, the main limiting factor for portability being BrainVISA
 * **Windows 10/WSL**: [Linux subsystem on Windows 10 / Ubuntu 16.04](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/)
   * Almost everything works just as with a Ubuntu 16.04, 
-  * WSL cannot run Matlab, but Matlab can be installed on the Windows system
-* **Windows 7 or 10**: 
-  * Might work as well, but could not be tested at the moment these instructions were written, because BrainVISA 4.6 was not working properly on Windows. Should be tested again with more recent versions. 
-  * Note that ANTs is not available 
-
+  * WSL can run only the latest versions of Matlab (>= 2018b), but Matlab can be installed on the Windows system and called from WSL/IntrAnat
 
 Install Ubuntu packages
 =======================
@@ -76,11 +72,10 @@ git checkout --track origin/brainvisa_4.6
 Download BrainVISA
 ==================
 
-The current official version of BrainVISA (4.6.1) contains bugs in Anatomist that make IntrAnat interface unusable. We distribute temporarily a patched version of BrainVISA 4.6.1 on an alternate website, until the BrainVISA developers release a new version including these bug fixes.
+The current official version of BrainVISA (4.6.1) contains bugs in Anatomist that make IntrAnat interface unusable. We distribute temporarily a patched version of BrainVISA 4.6.2 on an alternate website, until the BrainVISA developers release a new version including these bug fixes.
 
-* Linux Ubuntu16 (glibc 2.23): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/ERIpVAqFFTlIn6uUiWKh4oQBv9gZRpj3J8w0PoUhu-G2TA?e=VUiDKG
-* Other Linux distributions (eg. CentOS 7): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/EdgV_CpBrA1En_V8dsBw5PEBK86kFyxrVTRD3TON8G_PVw?e=4NSs0T
-* Windows binaries (not recommended, see below): https://mcgill-my.sharepoint.com/:u:/g/personal/francois_tadel_mcgill_ca/EYwJw0-lqJBFqoL-Iu3Zf9gBbaj9AjkCDJ5OmOKfejGWwg?e=9AElH6
+* Linux Ubuntu16 (glibc 2.23): hhttps://insermfrance-my.sharepoint.com/:u:/g/personal/olivier_david_inserm_eu/EQnoFTBdrFhJi8mjMoy4VyUBptlS_7yWlMrwucAfJwVhMA
+* Other Linux distributions (eg. CentOS 7): https://insermfrance-my.sharepoint.com/:u:/g/personal/olivier_david_inserm_eu/EfGuisNIOaRGnV5EdWgPvooB2mvnNPp1CNNvEcwgb_EWpQ
 * Windows 10/WSL/Ubuntu 16: Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
 
 A last option is to compile BrainVISA with bv_maker on your system.
@@ -216,7 +211,7 @@ Set the program paths in BrainVISA:
  
 Matlab on Windows 10/WSL
 ------------------------
-The Linux version of MATLAB cannot be installed in the Ubuntu, install the Windows version and a link to matlab.exe inside the Ubuntu PATH. For example:
+You can either install MATLAB in WSL/Ubuntu, or install the Windows version and create a link to matlab.exe inside the Ubuntu PATH. For example:
 ```
 sudo -s
 printf '#!/bin/bash\n/mnt/c/Program\ Files/MATLAB/R2017b/bin/matlab.exe -nodesktop -wait "$@"\nexit $?' > /usr/local/bin/matlab 
