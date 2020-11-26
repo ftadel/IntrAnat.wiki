@@ -74,7 +74,7 @@ Download BrainVISA
 
 The current official version of BrainVISA (4.6.1) contains bugs in Anatomist that make IntrAnat interface unusable. We distribute temporarily a patched version of BrainVISA 4.6.2 on an alternate website, until the BrainVISA developers release a new version including these bug fixes.
 
-* Linux Ubuntu16 (glibc 2.23): hhttps://insermfrance-my.sharepoint.com/:u:/g/personal/olivier_david_inserm_eu/EQnoFTBdrFhJi8mjMoy4VyUBptlS_7yWlMrwucAfJwVhMA
+* Linux Ubuntu16 (glibc 2.23): https://insermfrance-my.sharepoint.com/:u:/g/personal/olivier_david_inserm_eu/EQnoFTBdrFhJi8mjMoy4VyUBptlS_7yWlMrwucAfJwVhMA
 * Other Linux distributions (eg. CentOS 7): https://insermfrance-my.sharepoint.com/:u:/g/personal/olivier_david_inserm_eu/EfGuisNIOaRGnV5EdWgPvooB2mvnNPp1CNNvEcwgb_EWpQ
 * Windows 10/WSL/Ubuntu 16: Read the instructions on the BrainVISA installation page to prepare your system: [http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell](http://brainvisa.info/web/download.html#running-on-windows-10-ubuntu-shell)
 
